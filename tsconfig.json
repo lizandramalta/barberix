@@ -2,7 +2,7 @@
     "compilerOptions": {
         "incremental": true,
         "outDir": "dist",
-        "rootDirs": ["src"],
+        "rootDir": "src",
         "target": "es2025",
         "sourceMap": true,
         "skipLibCheck": true,
@@ -11,13 +11,14 @@
         "moduleResolution": "nodenext",
         "esModuleInterop": true,
         "paths": {
-            "@/src/*": ["./src/*"] 
+            "@/*": ["./src/*"]
         },
         "strict": true,
         "noImplicitOverride": true,
         "removeComments": true,
         "emitDecoratorMetadata": true,
-        "experimentalDecorators": true
+        "experimentalDecorators": true,
+        "types": ["jest", "node"]
     },
     "include": ["src/**/*"],
 }
