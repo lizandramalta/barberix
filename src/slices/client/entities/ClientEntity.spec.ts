@@ -5,7 +5,7 @@ export const fakeClientEntity = {
   _id: "123",
   createdById: "123",
   name: "fakeClientEntity",
-  active: true,
+  active: false,
   createdAt: new Date("2024-01-01T00:00:00.000Z"),
   updatedAt: new Date("2024-01-01T00:00:00.000Z"),
   cpf: "11111111111",
@@ -13,7 +13,7 @@ export const fakeClientEntity = {
   phone: "2323323232",
   ownerId: "fakeOwnerId",
   birthDate: new Date("2024-01-01T00:00:00.000Z"),
-  appointmentsTotal: 0,
+  appointmentsTotal: 2,
 };
 export const fakeClientPaginated = {
   total: 11,

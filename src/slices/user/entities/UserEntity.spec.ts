@@ -1,7 +1,7 @@
-import { UserData, UserEntity } from "./UserEntity";
+import { UserEntity } from "./UserEntity";
 import MockDate from "mockdate";
 
-export const fakeUserEntity: UserData = {
+export const fakeUserEntity = {
   _id: "123",
   createdById: "123",
   name: "fakeUserEntity",
@@ -10,8 +10,8 @@ export const fakeUserEntity: UserData = {
   updatedAt: new Date("2024-01-01T00:00:00.000Z"),
   email: "string",
   role: "client",
-  confirmedEmail: false,
-  sendedEmail: false,
+  confirmedEmail: true,
+  sendedEmail: true,
   password: "string",
   cardId: "string",
   ownerId: "string",
@@ -22,7 +22,7 @@ export const fakeUserEntity: UserData = {
   phone: "string",
   coord: { type: "Point", coordinates: [10, 10] },
   distance: 1,
-  appointmentsTotal: 0,
+  appointmentsTotal: 1,
   plan: "string",
   cnpj: "string",
   city: "string",
@@ -40,8 +40,8 @@ export const fakeUserEntity: UserData = {
   addresses: [],
   clientId: "string",
 };
-
 export const fakeUserPaginated = {
+  total: 11,
   users: [
     fakeUserEntity,
     fakeUserEntity,
@@ -55,25 +55,25 @@ export const fakeUserPaginated = {
     fakeUserEntity,
     fakeUserEntity,
   ],
-  total: 11,
 };
 
 describe("User", () => {
-  beforeAll(() => {
-    MockDate.set("2024-01-01T00:00:00.000Z");
+  beforeAll(async () => {
+    MockDate.set(new Date("2024-01-01T00:00:00.000Z"));
   });
-
-  afterAll(() => {
+  afterAll(async () => {
     MockDate.reset();
   });
-
   it("can be created", () => {
     const obj = new UserEntity(fakeUserEntity);
     expect(obj).toBeTruthy();
     expect(obj).toEqual({
       ...fakeUserEntity,
       _id: undefined,
-      active: true,
+      active: false,
+      confirmedEmail: false,
+      sendedEmail: false,
+      appointmentsTotal: 0,
       createdAt: new Date("2024-01-01T00:00:00.000Z"),
       updatedAt: new Date("2024-01-01T00:00:00.000Z"),
     });

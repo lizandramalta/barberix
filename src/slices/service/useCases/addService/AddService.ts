@@ -1,4 +1,4 @@
-import { ServiceData } from "@slices/service/entities/ServiceEntity";
+import { ServiceData, ServiceEntity } from "@slices/service/entities/ServiceEntity";
 import { AddServiceRepository } from "@slices/service/repositories";
 
 export type AddService = (data: ServiceData) => Promise<ServiceData | null>;
@@ -9,6 +9,6 @@ export type AddServiceSignature = (
 export const addService: AddServiceSignature =
   (addServiceRepository: AddServiceRepository): AddService =>
   async (data) => {
-    const service = await addServiceRepository.addService(data);
+    const service = await addServiceRepository.addService(new ServiceEntity(data));
     return service;
   };

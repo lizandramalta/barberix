@@ -5,7 +5,7 @@ export const fakeCategoryEntity: CategoryData = {
   _id: "123",
   createdById: "user123",
   name: "Test Category",
-  active: true,
+  active: false,
   description: "This is a test category",
   image: "http://example.com/image.jpg",
   createdAt: new Date("2024-01-01T00:00:00.000Z"),

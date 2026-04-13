@@ -115,7 +115,7 @@ export class UserEntity {
     this.nextPlan = data.nextPlan;
     this.addresses = data.addresses;
     this.clientId = data.clientId;
-    this.active = true;
+    this.active = false;
     this.createdAt = new Date();
     this.updatedAt = new Date();
   }

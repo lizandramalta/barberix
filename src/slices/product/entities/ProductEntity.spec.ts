@@ -6,7 +6,7 @@ export const fakeProductEntity: ProductData = {
   createdById: "user123",
   name: "Test Product",
   quantity: 10,
-  active: true,
+  active: false,
   createdAt: new Date("2024-01-01T00:00:00.000Z"),
   updatedAt: new Date("2024-01-01T00:00:00.000Z"),
 };

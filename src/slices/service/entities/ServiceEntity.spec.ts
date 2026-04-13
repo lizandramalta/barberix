@@ -6,8 +6,8 @@ export const fakeServiceEntity = {
   createdById: "123",
   name: "fakeServiceEntity",
   active: true,
-  createdAt: new Date("2024-01-01T00:00:00.000Z"),
-  updatedAt: new Date("2024-01-01T00:00:00.000Z"),
+  createdAt: new Date(),
+  updatedAt: new Date(),
   duration: 60,
   categoryId: "any_category_id",
   productsQuantityNeeded: 0,
@@ -18,7 +18,7 @@ export const fakeServiceEntity = {
   finalPrice: 0,
   havePromotionalPrice: true,
   hasFidelityGenerator: false,
-  appointmentsTotal: 0,
+  appointmentsTotal: 1,
   canPayWithFidelityPoints: false,
   comission: 99,
 };
@@ -41,7 +41,7 @@ export const fakeServicePaginated = {
 
 describe("Service", () => {
   beforeAll(async () => {
-    MockDate.set(new Date("2024-01-01T00:00:00.000Z"));
+    MockDate.set(new Date());
   });
   afterAll(async () => {
     MockDate.reset();
@@ -53,8 +53,8 @@ describe("Service", () => {
       ...fakeServiceEntity,
       _id: undefined,
       active: true,
-      createdAt: new Date("2024-01-01T00:00:00.000Z"),
-      updatedAt: new Date("2024-01-01T00:00:00.000Z"),
+      createdAt: new Date(),
+      updatedAt: new Date(),
       appointmentsTotal: 0,
     });
   });
