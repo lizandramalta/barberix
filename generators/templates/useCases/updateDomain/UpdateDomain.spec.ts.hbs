@@ -1,0 +1,64 @@
+import { Query } from "@/application/types";
+import { fake{{pascalCase name}}Entity } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity.spec";
+import { Update{{pascalCase name}}Repository } from "@slices/{{camelCase name}}/repositories";
+import { mock, MockProxy } from "jest-mock-extended";
+import MockDate from "mockdate";
+import { update{{pascalCase name}}, Update{{pascalCase name}} } from "./Update{{pascalCase name}}";
+import { {{pascalCase name}}Data } from "../../entities/{{pascalCase name}}Entity";
+
+describe("Test", () => {
+  let fakeQuery: Query;
+  let fakeEntity: {{pascalCase name}}Data;
+  let testInsance: Update{{pascalCase name}};
+  let update{{pascalCase name}}Repository: MockProxy<Update{{pascalCase name}}Repository>;
+
+  beforeAll(async () => {
+    MockDate.set("2024-01-01T00:00:00.000Z");
+    update{{pascalCase name}}Repository = mock();
+    fakeQuery = { fields: { name: "Test {{pascalCase name}}", options: {} } };
+    fakeEntity = {
+      _id: "any_id",
+      createdById: "any_user_id",
+      name: "Test {{pascalCase name}}",
+      active: true,
+      description: "Test description",
+      image: "test_image.jpg",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    update{{pascalCase name}}Repository.update{{pascalCase name}}.mockResolvedValue(fake{{pascalCase name}}Entity);
+  });
+
+  beforeEach(() => {
+    testInsance = update{{pascalCase name}}(update{{pascalCase name}}Repository);
+  });
+
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  it("should call update{{pascalCase name}} of Update{{pascalCase name}}Repository with correct values", async () => {
+    await testInsance(fakeQuery, fakeEntity);
+    expect(update{{pascalCase name}}Repository.update{{pascalCase name}}).toHaveBeenCalledWith(
+      fakeQuery,
+      fakeEntity
+    );
+    expect(update{{pascalCase name}}Repository.update{{pascalCase name}}).toHaveBeenCalledTimes(1);
+  });
+
+  it("should return a {{camelCase name}} on success", async () => {
+    const {{camelCase name}} = await testInsance(fakeQuery, fakeEntity);
+    expect({{camelCase name}}).toEqual(fake{{pascalCase name}}Entity);
+  });
+
+  it("should return null if Update{{pascalCase name}}Repository returns null", async () => {
+    update{{pascalCase name}}Repository.update{{pascalCase name}}.mockResolvedValueOnce(null);
+    const {{camelCase name}} = await testInsance(fakeQuery, fakeEntity);
+    expect({{camelCase name}}).toBeNull();
+  });
+
+  it("should rethrow if update{{pascalCase name}} of Update{{pascalCase name}}Repository throws", async () => {
+    update{{pascalCase name}}Repository.update{{pascalCase name}}.mockRejectedValueOnce(new Error("Test error"));
+    await expect(testInsance(fakeQuery, fakeEntity)).rejects.toThrow("Test error");
+  });
+});
