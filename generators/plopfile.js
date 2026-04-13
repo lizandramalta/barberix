@@ -12,17 +12,18 @@ module.exports = function (plop) {
             ...entitiesCreations,
         ]
     });
-    plop.setGenerator("repositories", {
-        description: "Create a new repository",
+    plop.setGenerator("use cases", {
+        description: "Create a new use case",
         prompts: [
             {
                 type: "input",
                 name: "name",
-                message: "Repository name:"
+                message: "Use case name:"
             }
         ],
         actions: [
             ...repositoriesCreations,
+            ...useCasesCreations,
         ]
     });
     plop.setGenerator("test", {
@@ -72,7 +73,35 @@ const entitiesCreations = [
     }
 ]
 
+const useCasesCreations = [
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/index.ts",
+        templateFile: "./templates/useCases/addDomain/index.ts.hbs"
+    },
+       {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/index.ts",
+        templateFile: "./templates/useCases/index.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/add{{pascalCase name}}.ts",
+        templateFile: "./templates/useCases/addDomain/addDomain.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/add{{pascalCase name}}.spec.ts",
+        templateFile: "./templates/useCases/addDomain/addDomain.spec.ts.hbs"
+    }
+]
+
 const repositoriesCreations = [
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/repositories/index.ts",
+        templateFile: "./templates/repositories/index.ts.hbs"
+    },
     {
         type: "add",
         path: "../src/slices/{{camelCase name}}/repositories/contracts/index.ts",

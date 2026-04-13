@@ -1,0 +1,51 @@
+import { Add{{pascalCase name}}Repository } from "@/slices/{{camelCase name}}/repositories";
+import { {{pascalCase name}}Entity } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity";
+import { fake{{pascalCase name}}Entity } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity.spec";
+import { mock, MockProxy } from "jest-mock-extended";
+import MockDate from "mockdate";
+import { add{{pascalCase name}}, Add{{pascalCase name}} } from "./add{{pascalCase name}}";
+
+describe("Test", () => {
+  let testInsance: Add{{pascalCase name}};
+  let add{{pascalCase name}}Repository: MockProxy<Add{{pascalCase name}}Repository>;
+
+  beforeAll(async () => {
+    MockDate.set("2024-01-01T00:00:00.000Z");
+    add{{pascalCase name}}Repository = mock();
+    add{{pascalCase name}}Repository.add{{pascalCase name}}.mockResolvedValue(fake{{pascalCase name}}Entity);
+  });
+
+  beforeEach(() => {
+    testInsance = add{{pascalCase name}}(add{{pascalCase name}}Repository);
+  });
+
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  it("should call add{{pascalCase name}} of Add{{pascalCase name}}Repository with correct values", async () => {
+    const {{camelCase name}} = { ...fake{{pascalCase name}}Entity, _id: undefined };
+
+    await testInsance({{camelCase name}});
+    expect(add{{pascalCase name}}Repository.add{{pascalCase name}}).toHaveBeenCalledWith(
+      new {{pascalCase name}}Entity({{camelCase name}})
+    );
+    expect(add{{pascalCase name}}Repository.add{{pascalCase name}}).toHaveBeenCalledTimes(1);
+  });
+
+  it("should return a {{camelCase name}} on success", async () => {
+    const {{camelCase name}} = await testInsance(fake{{pascalCase name}}Entity);
+    expect({{camelCase name}}).toEqual(fake{{pascalCase name}}Entity);
+  });
+
+  it("should return null if Add{{pascalCase name}}Repository returns null", async () => {
+    add{{pascalCase name}}Repository.add{{pascalCase name}}.mockResolvedValueOnce(null);
+    const {{camelCase name}} = await testInsance(fake{{pascalCase name}}Entity);
+    expect({{camelCase name}}).toBeNull();
+  });
+
+  it("should rethrow if add{{pascalCase name}} of Add{{pascalCase name}}Repository throws", async () => {
+    add{{pascalCase name}}Repository.add{{pascalCase name}}.mockRejectedValueOnce(new Error("Test error"));
+    await expect(testInsance(fake{{pascalCase name}}Entity)).rejects.toThrow("Test error");
+  });
+});

@@ -15,6 +15,7 @@ export type CategoryPaginated = {
 };
 
 export class CategoryEntity {
+  _id?: string;
   createdById: string;
   name: string;
   active?: boolean;
