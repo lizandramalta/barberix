@@ -4,7 +4,7 @@ module.exports = {
     collectCoverage: true,
     setupFiles: ["dotenv/config"],
     roots: ["<rootDir>/src"],
-    testMatch: ["**/*.spect.ts"],
+    testMatch: ["**/*.spec.ts", "**/*.test.ts"],
     transform: {
         "^.+\\.ts$": "ts-jest",
     },
