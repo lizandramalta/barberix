@@ -131,5 +131,10 @@ const repositoriesCreations = [
         type: "add",
         path: "../src/slices/{{camelCase name}}/repositories/contracts/Load{{pascalCase name}}Repository.ts",
         templateFile: "./templates/repositories/contracts/LoadDomainRepository.ts.hbs"
+    },
+        {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/repositories/contracts/Load{{pascalCase name}}ByPageRepository.ts",
+        templateFile: "./templates/repositories/contracts/LoadDomainByPageRepository.ts.hbs"
     }
 ]
