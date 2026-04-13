@@ -52,6 +52,21 @@ module.exports = function (plop) {
                 templateFile: "./templates/test.spec.ts.hbs"
             }
         ]
+    }),
+    plop.setGenerator("domain crud", {
+        description: "Create a new domain with all its layers and tests",
+        prompts: [
+            {
+                type: "input",
+                name: "name",
+                message: "Domain name:"
+            }
+        ],
+        actions: [
+            ...entitiesCreations,
+            ...repositoriesCreations,
+            ...useCasesCreations,
+        ]
     })
 };
 
