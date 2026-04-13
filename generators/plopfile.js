@@ -108,6 +108,21 @@ const useCasesCreations = [
         type: "add",
         path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}/Load{{pascalCase name}}.spec.ts",
         templateFile: "./templates/useCases/loadDomain/LoadDomain.spec.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}ByPage/index.ts",
+        templateFile: "./templates/useCases/loadDomainByPage/index.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}ByPage/Load{{pascalCase name}}ByPage.ts",
+        templateFile: "./templates/useCases/loadDomainByPage/LoadDomainByPage.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}ByPage/Load{{pascalCase name}}ByPage.spec.ts",
+        templateFile: "./templates/useCases/loadDomainByPage/LoadDomainByPage.spec.ts.hbs"
     }
 ]
 

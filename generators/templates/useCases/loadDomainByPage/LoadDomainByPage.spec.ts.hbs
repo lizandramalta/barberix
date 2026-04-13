@@ -1,0 +1,55 @@
+import { Query } from "@/application/types";
+import { fake{{pascalCase name}}Paginated } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity.spec";
+import { Load{{pascalCase name}}ByPageRepository } from "@slices/{{camelCase name}}/repositories";
+import { mock, MockProxy } from "jest-mock-extended";
+import MockDate from "mockdate";
+import { load{{pascalCase name}}ByPage, Load{{pascalCase name}}ByPage } from "./Load{{pascalCase name}}ByPage";
+
+describe("Test", () => {
+  let fakeQuery: Query;
+  let testInsance: Load{{pascalCase name}}ByPage;
+  let load{{pascalCase name}}ByPageRepository: MockProxy<Load{{pascalCase name}}ByPageRepository>;
+
+  beforeAll(async () => {
+    MockDate.set("2024-01-01T00:00:00.000Z");
+    load{{pascalCase name}}ByPageRepository = mock();
+    fakeQuery = { fields: { name: "Test {{pascalCase name}}", options: {} } };
+    load{{pascalCase name}}ByPageRepository.load{{pascalCase name}}ByPage.mockResolvedValue(
+      fake{{pascalCase name}}Paginated
+    );
+  });
+
+  beforeEach(() => {
+    testInsance = load{{pascalCase name}}ByPage(load{{pascalCase name}}ByPageRepository);
+  });
+
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  it("should call load{{pascalCase name}}ByPage of Load{{pascalCase name}}ByPageRepository with correct values", async () => {
+    await testInsance(fakeQuery);
+    expect(load{{pascalCase name}}ByPageRepository.load{{pascalCase name}}ByPage).toHaveBeenCalledWith(
+      fakeQuery
+    );
+    expect(load{{pascalCase name}}ByPageRepository.load{{pascalCase name}}ByPage).toHaveBeenCalledTimes(1);
+  });
+
+  it("should return a {{camelCase name}} on success", async () => {
+    const {{camelCase name}} = await testInsance(fakeQuery);
+    expect({{camelCase name}}).toEqual(fake{{pascalCase name}}Paginated);
+  });
+
+  it("should return null if Load{{pascalCase name}}ByPageRepository returns null", async () => {
+    load{{pascalCase name}}ByPageRepository.load{{pascalCase name}}ByPage.mockResolvedValueOnce(null);
+    const {{camelCase name}} = await testInsance(fakeQuery);
+    expect({{camelCase name}}).toBeNull();
+  });
+
+  it("should rethrow if load{{pascalCase name}}ByPage of Load{{pascalCase name}}ByPageRepository throws", async () => {
+    load{{pascalCase name}}ByPageRepository.load{{pascalCase name}}ByPage.mockRejectedValueOnce(
+      new Error("Test error")
+    );
+    await expect(testInsance(fakeQuery)).rejects.toThrow("Test error");
+  });
+});
