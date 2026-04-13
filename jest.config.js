@@ -8,7 +8,14 @@ module.exports = {
     transform: {
         "^.+\\.ts$": "ts-jest",
     },
-    collectCoverageFrom: ["src/**/*.ts", "!src/**/*.d.ts"],
+    collectCoverageFrom: [
+        "<rootDir>/src/**/*.ts",
+        "!**/test/**",
+        "!**/*spec.ts",
+        "!**/*test.ts",
+        "!**/index.ts",
+        "!**/*specdb.ts"
+    ],
     coverageDirectory: "coverage",
     testEnvironment: "node",
     moduleNameMapper: {
