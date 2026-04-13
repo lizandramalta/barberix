@@ -13,5 +13,6 @@ module.exports = {
     testEnvironment: "node",
     moduleNameMapper: {
         "^@/(.*)$": "<rootDir>/src/$1",
+        "^@slices/(.*)$": "<rootDir>/src/slices/$1"
     },
 }

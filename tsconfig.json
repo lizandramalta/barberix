@@ -11,7 +11,8 @@
         "moduleResolution": "nodenext",
         "esModuleInterop": true,
         "paths": {
-            "@/*": ["./src/*"]
+            "@/*": ["./src/*"],
+            "@slices/*": ["./src/slices/*"],
         },
         "strict": true,
         "noImplicitOverride": true,
