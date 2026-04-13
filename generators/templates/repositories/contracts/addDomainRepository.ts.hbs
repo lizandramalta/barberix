@@ -1,0 +1,5 @@
+import { {{pascalCase name}}Data } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity";
+
+export interface Add{{pascalCase name}}Repository {
+  add{{pascalCase name}}: ({{camelCase name}}Data: {{pascalCase name}}Data) => Promise<{{pascalCase name}}Data | null>;
+}

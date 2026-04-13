@@ -1,0 +1,29 @@
+import MockDate from "mockdate";
+
+import { mock, MockProxy } from "jest-mock-extended";
+
+describe("Test", () => {
+
+  let testInsance: any;
+  let anyDependency: MockProxy<any>;
+
+  beforeAll(async () => {
+    MockDate.set("2024-01-01T00:00:00.000Z");
+    anyDependency = mock();
+    // anyDependency.mockResolvedValue("anyValue");
+    // anyDependency.mockReturnValue("anyValue");
+  });
+
+  beforeEach(() => {
+    // testInsance = testInstance(anyDependency);
+  });
+
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  it("should be true", async () => {
+    const obj = { test: '123'}
+    expect(obj).toBeTruthy()
+  });
+});
