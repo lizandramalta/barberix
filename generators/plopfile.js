@@ -48,7 +48,7 @@ module.exports = function (plop) {
         actions: [
             {
                 type: "add",
-                path: "../src/slices/{{camelCase domain}}/{{camelCase layer}}/{{camelCase name}}.spec.ts",
+                path: "../src/slices/{{camelCase domain}}/{{camelCase layer}}/{{pascalCase name}}.spec.ts",
                 templateFile: "./templates/test.spec.ts.hbs"
             }
         ]
@@ -79,7 +79,7 @@ const useCasesCreations = [
         path: "../src/slices/{{camelCase name}}/useCases/index.ts",
         templateFile: "./templates/useCases/index.ts.hbs"
     },
-       {
+    {
         type: "add",
         path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/index.ts",
         templateFile: "./templates/useCases/addDomain/index.ts.hbs"
@@ -93,6 +93,21 @@ const useCasesCreations = [
         type: "add",
         path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/Add{{pascalCase name}}.spec.ts",
         templateFile: "./templates/useCases/addDomain/AddDomain.spec.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}/index.ts",
+        templateFile: "./templates/useCases/loadDomain/index.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}/Load{{pascalCase name}}.ts",
+        templateFile: "./templates/useCases/loadDomain/LoadDomain.ts.hbs"
+    },
+    {
+        type: "add",
+        path: "../src/slices/{{camelCase name}}/useCases/load{{pascalCase name}}/Load{{pascalCase name}}.spec.ts",
+        templateFile: "./templates/useCases/loadDomain/LoadDomain.spec.ts.hbs"
     }
 ]
 

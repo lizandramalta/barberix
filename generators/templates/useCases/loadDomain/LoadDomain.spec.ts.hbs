@@ -1,0 +1,49 @@
+import { Query } from "@/application/types";
+import { fake{{pascalCase name}}Entity } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity.spec";
+import { Load{{pascalCase name}}Repository } from "@slices/{{camelCase name}}/repositories";
+import { mock, MockProxy } from "jest-mock-extended";
+import MockDate from "mockdate";
+import { load{{pascalCase name}}, Load{{pascalCase name}} } from "./Load{{pascalCase name}}";
+
+describe("Test", () => {
+  let fakeQuery: Query;
+  let testInsance: Load{{pascalCase name}};
+  let load{{pascalCase name}}Repository: MockProxy<Load{{pascalCase name}}Repository>;
+
+  beforeAll(async () => {
+    MockDate.set("2024-01-01T00:00:00.000Z");
+    load{{pascalCase name}}Repository = mock();
+    fakeQuery = { fields: { name: "Test {{pascalCase name}}", options: {} } };
+    load{{pascalCase name}}Repository.load{{pascalCase name}}.mockResolvedValue(fake{{pascalCase name}}Entity);
+  });
+
+  beforeEach(() => {
+    testInsance = load{{pascalCase name}}(load{{pascalCase name}}Repository);
+  });
+
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  it("should call load{{pascalCase name}} of Load{{pascalCase name}}Repository with correct values", async () => {
+    await testInsance(fakeQuery);
+    expect(load{{pascalCase name}}Repository.load{{pascalCase name}}).toHaveBeenCalledWith(fakeQuery);
+    expect(load{{pascalCase name}}Repository.load{{pascalCase name}}).toHaveBeenCalledTimes(1);
+  });
+
+  it("should return a {{camelCase name}} on success", async () => {
+    const {{camelCase name}} = await testInsance(fakeQuery);
+    expect({{camelCase name}}).toEqual(fake{{pascalCase name}}Entity);
+  });
+
+  it("should return null if Load{{pascalCase name}}Repository returns null", async () => {
+    load{{pascalCase name}}Repository.load{{pascalCase name}}.mockResolvedValueOnce(null);
+    const {{camelCase name}} = await testInsance(fakeQuery);
+    expect({{camelCase name}}).toBeNull();
+  });
+
+  it("should rethrow if load{{pascalCase name}} of Load{{pascalCase name}}Repository throws", async () => {
+    load{{pascalCase name}}Repository.load{{pascalCase name}}.mockRejectedValueOnce(new Error("Test error"));
+    await expect(testInsance(fakeQuery)).rejects.toThrow("Test error");
+  });
+});
