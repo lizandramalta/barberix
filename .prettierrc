@@ -1,0 +1,8 @@
+{
+    "trailingComma": "es5",
+    "semi": true,
+    "singleQuote": false,
+    "printWidth": 91,
+    "tabWidth": 2,
+    "arrowParens": "always"
+}
