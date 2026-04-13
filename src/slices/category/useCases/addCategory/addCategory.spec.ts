@@ -3,7 +3,7 @@ import { CategoryEntity } from "@slices/category/entities/CategoryEntity";
 import { fakeCategoryEntity } from "@slices/category/entities/CategoryEntity.spec";
 import { mock, MockProxy } from "jest-mock-extended";
 import MockDate from "mockdate";
-import { addCategory, AddCategory } from "./addCategory";
+import { addCategory, AddCategory } from "./AddCategory";
 
 describe("Test", () => {
   let testInsance: AddCategory;

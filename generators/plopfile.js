@@ -77,22 +77,22 @@ const useCasesCreations = [
     {
         type: "add",
         path: "../src/slices/{{camelCase name}}/useCases/index.ts",
-        templateFile: "./templates/useCases/addDomain/index.ts.hbs"
+        templateFile: "./templates/useCases/index.ts.hbs"
     },
        {
         type: "add",
         path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/index.ts",
-        templateFile: "./templates/useCases/index.ts.hbs"
+        templateFile: "./templates/useCases/addDomain/index.ts.hbs"
     },
     {
         type: "add",
-        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/add{{pascalCase name}}.ts",
-        templateFile: "./templates/useCases/addDomain/addDomain.ts.hbs"
+        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/Add{{pascalCase name}}.ts",
+        templateFile: "./templates/useCases/addDomain/AddDomain.ts.hbs"
     },
     {
         type: "add",
-        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/add{{pascalCase name}}.spec.ts",
-        templateFile: "./templates/useCases/addDomain/addDomain.spec.ts.hbs"
+        path: "../src/slices/{{camelCase name}}/useCases/add{{pascalCase name}}/Add{{pascalCase name}}.spec.ts",
+        templateFile: "./templates/useCases/addDomain/AddDomain.spec.ts.hbs"
     }
 ]
 
@@ -109,7 +109,7 @@ const repositoriesCreations = [
     },
     {
         type: "add",
-        path: "../src/slices/{{camelCase name}}/repositories/contracts/add{{pascalCase name}}Repository.ts",
-        templateFile: "./templates/repositories/contracts/addDomainRepository.ts.hbs"
+        path: "../src/slices/{{camelCase name}}/repositories/contracts/Add{{pascalCase name}}Repository.ts",
+        templateFile: "./templates/repositories/contracts/AddDomainRepository.ts.hbs"
     }
 ]
