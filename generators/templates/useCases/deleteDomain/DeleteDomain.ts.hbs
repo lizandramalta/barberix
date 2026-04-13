@@ -1,0 +1,15 @@
+import { Query } from "@/application/types";
+import { {{pascalCase name}}Data } from "@slices/{{camelCase name}}/entities/{{pascalCase name}}Entity";
+import { Delete{{pascalCase name}}Repository } from "@slices/{{camelCase name}}/repositories";
+
+export type Delete{{pascalCase name}} = (query: Query) => Promise<{{pascalCase name}}Data | null>;
+export type Delete{{pascalCase name}}Signature = (
+  delete{{pascalCase name}}Repository: Delete{{pascalCase name}}Repository
+) => Delete{{pascalCase name}};
+
+export const delete{{pascalCase name}}: Delete{{pascalCase name}}Signature =
+  (delete{{pascalCase name}}Repository: Delete{{pascalCase name}}Repository): Delete{{pascalCase name}} =>
+  async (query) => {
+    const {{camelCase name}} = await delete{{pascalCase name}}Repository.delete{{pascalCase name}}(query);
+    return {{camelCase name}};
+  };
