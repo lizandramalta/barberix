@@ -1,0 +1,50 @@
+import { {{pascalCase name}}Data, {{pascalCase name}}Entity } from "./{{pascalCase name}}Entity";
+import MockDate from "mockdate";
+
+export const fake{{pascalCase name}}Entity: {{pascalCase name}}Data = {
+  _id: "123",
+  createdById: "user123",
+  name: "Test {{pascalCase name}}",
+  active: true,
+  createdAt: new Date("2024-01-01T00:00:00.000Z"),
+  updatedAt: new Date("2024-01-01T00:00:00.000Z"),
+};
+
+export const fake{{pascalCase name}}Paginated = {
+  {{camelCase name}}s: [
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+    fake{{pascalCase name}}Entity,
+  ],
+  total: 11,
+};
+
+describe("{{pascalCase name}}", () => {
+  beforeAll(() => {
+    MockDate.set("2024-01-01T00:00:00.000Z");
+  });
+
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  it("can be created", () => {
+    const obj = new {{pascalCase name}}Entity(fake{{pascalCase name}}Entity);
+    expect(obj).toBeTruthy();
+    expect(obj).toEqual({
+      ...fake{{pascalCase name}}Entity,
+      _id: undefined,
+      active: true,
+      createdAt: new Date("2024-01-01T00:00:00.000Z"),
+      updatedAt: new Date("2024-01-01T00:00:00.000Z"),
+    });
+  });
+});

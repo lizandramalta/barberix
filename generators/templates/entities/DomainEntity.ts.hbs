@@ -1,0 +1,31 @@
+export type {{pascalCase name}}Data = {
+  _id?: string;
+  createdById: string;
+  name: string;
+  active?: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+export type {{pascalCase name}}Paginated = {
+  {{camelCase name}}s: {{pascalCase name}}Data[];
+  total: number;
+};
+
+export class {{pascalCase name}}Entity {
+  createdById: string;
+  name: string;
+  active?: boolean;
+  description?: string;
+  image?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+
+  constructor({{camelCase name}}: {{pascalCase name}}Data) {
+    this.createdById = {{camelCase name}}.createdById;
+    this.name = {{camelCase name}}.name;
+    this.active = true;
+    this.createdAt = new Date();
+    this.updatedAt = new Date();
+  }
+}

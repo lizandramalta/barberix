@@ -8,7 +8,8 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --passWithNoTests --silent --noStackTrace --runInBand",
-    "lint": "npx eslint src"
+    "lint": "npx eslint src",
+    "generate": "yarn plop --plopfile ./generators/plopfile.js"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
   "devDependencies": {
@@ -25,6 +26,7 @@
     "jest-mock-extended": "^4.0.0",
     "jiti": "^2.6.1",
     "mockdate": "^3.0.5",
+    "plop": "^4.0.5",
     "prettier": "^3.8.2",
     "ts-jest": "^29.4.9",
     "typescript": "^6.0.2",
