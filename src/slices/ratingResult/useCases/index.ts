@@ -3,3 +3,4 @@ export * from "./loadRatingResult";
 export * from "./loadRatingResultByPage";
 export * from "./deleteRatingResult";
 export * from "./updateRatingResult";
+export * from "./loadAverageRatingResult";
